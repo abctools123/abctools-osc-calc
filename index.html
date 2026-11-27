@@ -11,6 +11,16 @@
     const stabFactor = 4.1569196;
     const v1Factor = 0.67;
     const v3Factor = 7.875;
+    const mcForwardConst = 1.201382933;
+    const mcSidewaysConst = 1.192484307;
+    const mcForwardBias = 0.815907137;
+    const mcSidewaysBias = 17.241249003;
+    const rotMiniCheap = {
+        'NONE':   { fwdAxis: 'X', fwdSign:  1, sideAxis: 'Z', sideSign: -1 },
+        'CW_90':  { fwdAxis: 'Z', fwdSign:  1, sideAxis: 'X', sideSign:  1 },
+        'CW_180': { fwdAxis: 'X', fwdSign: -1, sideAxis: 'Z', sideSign:  1 },
+        'CCW_90': { fwdAxis: 'Z', fwdSign: -1, sideAxis: 'X', sideSign: -1 }
+    };
     const maxBits14 = 16383;
     const rotSigns = {
         'NONE':    { sx:  1, sz:  1, expX: '+X', expZ: '+Z' },
@@ -39,7 +49,8 @@
         'v4': { name: 'Orbital Strike Cannon by abctools123 v4.2.litematic', size: '6.42 KB', file: 'schematics/Orbital%20Strike%20Cannon%20by%20abctools123%20v4.2.litematic' },
         'stab': { name: 'abctools orbital strike stab version v1.litematic', size: '3.44 KB', file: 'schematics/abctools%20orbital%20strike%20stab%20version%20v1.litematic' },
         'stab3': { name: 'donut smp orbital strike cannon (aosc stab version v3).litematic', size: '2.54 KB', file: 'schematics/donut%20smp%20orbital%20strike%20cannon%20(aosc%20stab%20version%20v3).litematic' },
-        'mininuke': { name: 'mini nuke cannon v2.1 safe.litematic', size: '3.07 KB', file: 'schematics/mini%20nuke%20cannon%20v2.1%20safe.litematic' }
+        'mininuke': { name: 'mini nuke cannon v2.1 safe.litematic', size: '3.07 KB', file: 'schematics/mini%20nuke%20cannon%20v2.1%20safe.litematic' },
+        'minicheap': { name: 'mini cheap nuke cannon v1.litematic', size: '3.07 KB', file: 'schematics/mini%20cheap%20nuke%20cannon%20v1.litematic' }
     };
     </script>
 
@@ -221,6 +232,7 @@
             <option value="stab">Stab Shot Version</option>
             <option value="stab3">Stab Shot Version 3</option>
             <option value="mininuke">Mini Nuke Cannon</option>
+            <option value="minicheap">Mini Cheap Nuke</option>
         </select>
         <div class="attachment-box" id="attachment-box">
             <div class="attachment-icon">
@@ -449,6 +461,22 @@ function handleVersionChange() {
         } else {
             rotationSelect.value = currentRot || 'NONE';
         }
+    } else if (version === 'minicheap') {
+        rotationGroup.classList.remove('hidden');
+        ringsGroup.classList.add('hidden');
+        ringsOutputBox.classList.add('hidden');
+
+        if (xTitle) xTitle.innerText = 'Forward Dropper';
+        if (zTitle) zTitle.innerText = 'Sideways Dropper';
+
+        const currentRot = rotationSelect.value;
+        rotationSelect.innerHTML = `
+            <option value="NONE">NONE (+X,-Z)</option>
+            <option value="CW_90">CW_90 (+Z,+X)</option>
+            <option value="CW_180">CW_180 (-X,+Z)</option>
+            <option value="CCW_90">CCW_90 (-Z,-X)</option>
+        `;
+        rotationSelect.value = rotationSelect.querySelector('option[value="' + currentRot + '"]') ? currentRot : 'NONE';
     }
 
     updateSchematicDownload(version);
@@ -715,6 +743,49 @@ function calculate() {
             document.getElementById('x-est').innerText = `Main Barrel (X) | Estimated X: ${estX.toFixed(2)} (ΔX: ${formatDiff(diffX)})`;
             document.getElementById('z-est').innerText = `Sideways Barrel (Z) | Estimated Z: ${estZ.toFixed(2)} (ΔZ: ${formatDiff(diffZ)})`;
         }
+        return;
+    }
+
+    if (version === 'minicheap') {
+        const rotation = document.getElementById('rotation').value;
+        const { fwdAxis, fwdSign, sideAxis, sideSign } = rotMiniCheap[rotation] || rotMiniCheap['NONE'];
+        const ddx = tx - ox;
+        const ddz = tz - oz;
+        const fwdDelta = fwdAxis === 'X' ? ddx : ddz;
+        const sideDelta = sideAxis === 'X' ? ddx : ddz;
+
+        const validFwd = (fwdDelta * fwdSign) >= 0;
+        const validSide = (sideDelta * sideSign) >= 0;
+        const errFwd = validFwd ? null : `Out of range: wrong direction (forward is ${fwdSign > 0 ? '+' : '-'}${fwdAxis})`;
+        const errSide = validSide ? null : `Out of range: wrong direction (sideways is ${sideSign > 0 ? '+' : '-'}${sideAxis})`;
+
+        if (errFwd || errSide) {
+            document.getElementById('x-stacks').innerText = errFwd || 'Out of range';
+            document.getElementById('z-stacks').innerText = errSide || 'Out of range';
+            const summaryErr = (errFwd && errSide) ? 'Out of range (wrong direction for rotation)' : (errFwd || errSide);
+            updateEstimatedLocation(null, null, tx, tz, true, summaryErr);
+            return;
+        }
+
+        const effFwd = Math.abs(fwdDelta) / mcForwardConst;
+        const effSide = Math.abs(sideDelta) / mcSidewaysConst;
+        const reqFwd = Math.max(0, Math.round(effFwd + mcForwardBias));
+        const reqSide = Math.max(0, Math.round(effSide - mcSidewaysBias));
+
+        const stacksFwd = Math.floor(reqFwd / 64);
+        const remFwd = reqFwd % 64;
+        const stacksSide = Math.floor(reqSide / 64);
+        const remSide = reqSide % 64;
+        document.getElementById('x-stacks').innerText = `${reqFwd} items (${stacksFwd} stacks + ${remFwd} remainder)`;
+        document.getElementById('z-stacks').innerText = `${reqSide} items (${stacksSide} stacks + ${remSide} remainder)`;
+
+        const effFwdActual = reqFwd - mcForwardBias;
+        const effSideActual = reqSide + mcSidewaysBias;
+        let estX = ox, estZ = oz;
+        if (fwdAxis === 'X') estX += fwdSign * effFwdActual * mcForwardConst; else estZ += fwdSign * effFwdActual * mcForwardConst;
+        if (sideAxis === 'X') estX += sideSign * effSideActual * mcSidewaysConst; else estZ += sideSign * effSideActual * mcSidewaysConst;
+
+        updateEstimatedLocation(estX, estZ, tx, tz, true);
         return;
     }
 
