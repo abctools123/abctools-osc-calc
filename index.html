@@ -155,6 +155,10 @@
             margin-top: 4px;
             font-style: italic;
         }
+        .note.warn {
+            color: #ff8a80;
+            font-style: normal;
+        }
         .attachment-box {
             background: #2b2d31;
             border: 1px solid #1e1f22;
@@ -212,6 +216,90 @@
             color: #ffffff;
             background: #35373c;
         }
+        .grid-3 {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+        .grid.grid-3 {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+        .toggle-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 4px;
+        }
+        .toggle-btn {
+            flex: 1;
+            padding: 10px;
+            background: #40444b;
+            border: 1px solid #202225;
+            border-radius: 6px;
+            color: #b9bbbe;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .toggle-btn.active {
+            background: #ffd166;
+            border-color: #ffd166;
+            color: #202225;
+        }
+        .sign-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.05rem;
+            margin: 6px 0;
+        }
+        .sign-badge {
+            display: inline-block;
+            min-width: 24px;
+            text-align: center;
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-weight: 700;
+        }
+        .sign-badge.plus {
+            background: #2e7d32;
+            color: #ffffff;
+        }
+        .sign-badge.minus {
+            background: #c62828;
+            color: #ffffff;
+        }
+        .bit-row {
+            background: #26282d;
+            border: 1px solid #3a3d43;
+            border-radius: 6px;
+            padding: 8px 10px;
+            margin-top: 10px;
+        }
+        .bit-row.active {
+            border-color: #ffd166;
+            box-shadow: 0 0 0 1px #ffd166 inset;
+        }
+        .bit-row.inactive {
+            opacity: 0.55;
+        }
+        .bit-row-head {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+        .bit-row-label {
+            font-weight: 700;
+            color: #f6f6f7;
+        }
+        .bit-row-val {
+            font-family: monospace;
+            color: #ffd166;
+            font-size: 1.05rem;
+        }
+        .bit-row-meta {
+            margin-left: auto;
+            font-size: 0.75rem;
+            color: #a3a6aa;
+        }
         .hidden {
             display: none !important;
         }
@@ -229,6 +317,7 @@
             <option value="v2">V2</option>
             <option value="v3">V3</option>
             <option value="v4">V4</option>
+            <option value="aosc6" selected>V6</option>
             <option value="stab">Stab Shot Version</option>
             <option value="stab3">Stab Shot Version 3</option>
             <option value="mininuke">Mini Nuke Cannon</option>
@@ -255,6 +344,73 @@
                 <div id="attachment-size" class="attachment-size">0.00 KB</div>
             </div>
         </div>
+
+        <div id="aosc6-attachments" class="hidden">
+            <div class="attachment-box">
+                <div class="attachment-icon">
+                    <svg width="26" height="30" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2 3C2 1.34315 3.34315 0 5 0H14.5858C15.3814 0 16.1445 0.316071 16.7071 0.87868L22.1213 6.29289C22.6839 6.8555 23 7.6186 23 8.41421V25C23 26.6569 21.6569 28 20 28H5C3.34315 28 2 26.6569 2 25V3Z" fill="#b5baf6"/>
+                        <path d="M15 0V6C15 7.10457 15.8954 8 17 8H23L15 0Z" fill="#7b84db"/>
+                    </svg>
+                </div>
+                <div class="attachment-info">
+                    <div class="attachment-title-row">
+                        <a id="aosc6-main-link" class="attachment-filename" href="schematics/Orbital%20Strike%20Cannon%20by%20abctools123%206.0.litematic" download="Orbital Strike Cannon by abctools123 6.0.litematic">Orbital Strike Cannon by abctools123 6.0.litematic</a>
+                        <a id="aosc6-main-dl" class="attachment-download-btn" href="schematics/Orbital%20Strike%20Cannon%20by%20abctools123%206.0.litematic" download="Orbital Strike Cannon by abctools123 6.0.litematic" title="Download Schematic">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                        </a>
+                    </div>
+                    <div class="attachment-size">13.1 KB</div>
+                </div>
+            </div>
+            <div class="attachment-box">
+                <div class="attachment-icon">
+                    <svg width="26" height="30" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2 3C2 1.34315 3.34315 0 5 0H14.5858C15.3814 0 16.1445 0.316071 16.7071 0.87868L22.1213 6.29289C22.6839 6.8555 23 7.6186 23 8.41421V25C23 26.6569 21.6569 28 20 28H5C3.34315 28 2 26.6569 2 25V3Z" fill="#b5baf6"/>
+                        <path d="M15 0V6C15 7.10457 15.8954 8 17 8H23L15 0Z" fill="#7b84db"/>
+                    </svg>
+                </div>
+                <div class="attachment-info">
+                    <div class="attachment-title-row">
+                        <a id="aosc6-nether-link" class="attachment-filename" href="schematics/nether%20side%20for%20aosc%206.0.litematic" download="nether side for aosc 6.0.litematic">nether side for aosc 6.0.litematic</a>
+                        <a id="aosc6-nether-dl" class="attachment-download-btn" href="schematics/nether%20side%20for%20aosc%206.0.litematic" download="nether side for aosc 6.0.litematic" title="Download Schematic">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                        </a>
+                    </div>
+                    <div class="attachment-size">1.4 KB</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-group hidden" id="payload-group">
+        <label>Payload</label>
+        <div class="toggle-group">
+            <button type="button" class="toggle-btn active" id="payload-nuke" onclick="setPayload('nuke')">Nuke</button>
+            <button type="button" class="toggle-btn" id="payload-stab" onclick="setPayload('stab')">Stab</button>
+        </div>
+    </div>
+
+    <div class="form-group hidden" id="payload-size-group">
+        <div class="grid">
+            <div>
+                <label for="nuke-size">Nuke size (0 - 63)</label>
+                <input type="number" id="nuke-size" value="0" min="0" max="63" oninput="calculate()">
+            </div>
+            <div>
+                <label for="stab-depth">Stab depth (0 - 127)</label>
+                <input type="number" id="stab-depth" value="0" min="0" max="127" oninput="calculate()">
+            </div>
+        </div>
+        <div class="note warn" id="payload-overflow"></div>
     </div>
 
     <div class="form-group hidden" id="rotation-group">
@@ -267,7 +423,7 @@
         </select>
     </div>
 
-    <div class="grid">
+    <div class="grid" id="legacy-coords">
         <div class="form-group">
             <label for="ox">Origin X</label>
             <input type="number" id="ox" value="0" oninput="calculate()">
@@ -286,12 +442,67 @@
         </div>
     </div>
 
+    <div class="grid grid-3 hidden" id="aosc6-coords">
+        <div class="form-group">
+            <label for="ox6">Origin X</label>
+            <input type="number" id="ox6" value="0" oninput="calculate()">
+        </div>
+        <div class="form-group">
+            <label for="oy6">Origin Y</label>
+            <input type="number" id="oy6" value="0" oninput="calculate()">
+        </div>
+        <div class="form-group">
+            <label for="oz6">Origin Z</label>
+            <input type="number" id="oz6" value="0" oninput="calculate()">
+        </div>
+        <div class="form-group">
+            <label for="tx6">Target X</label>
+            <input type="number" id="tx6" value="0" oninput="calculate()">
+        </div>
+        <div class="form-group">
+            <label for="ty6">Target Y</label>
+            <input type="number" id="ty6" value="0" oninput="calculate()">
+        </div>
+        <div class="form-group">
+            <label for="tz6">Target Z</label>
+            <input type="number" id="tz6" value="0" oninput="calculate()">
+        </div>
+    </div>
+
     <div class="form-group" id="rings-group">
         <label for="rings">Rings (0 - 255)</label>
         <input type="number" id="rings" value="0" min="0" max="255" oninput="calculate()">
     </div>
 
     <div class="output-section">
+        <div id="aosc6-output" class="hidden">
+            <div class="output-box">
+                <h3>Acceleration Directions</h3>
+                <div class="sign-row">
+                    <span>X acceleration:</span>
+                    <span id="aosc6-sign-x" class="sign-badge plus">+</span>
+                    <span id="aosc6-sign-x-word">positive</span>
+                </div>
+                <div class="sign-row">
+                    <span>Z acceleration:</span>
+                    <span id="aosc6-sign-z" class="sign-badge plus">+</span>
+                    <span id="aosc6-sign-z-word">positive</span>
+                </div>
+            </div>
+            <div class="output-box">
+                <h3>Cannon Settings</h3>
+                <div class="note">Build order. "MSB right" means the most significant bit is on the right.</div>
+                <div id="aosc6-bit-rows"></div>
+            </div>
+            <div class="output-box">
+                <h3>Estimated Landing Location</h3>
+                <div class="stacks-info" id="aosc6-landing">X: 0, Y: 0, Z: 0</div>
+                <div class="note" id="aosc6-error">Distance from target: 0</div>
+                <div class="note" id="aosc6-range"></div>
+            </div>
+        </div>
+
+        <div id="legacy-output">
         <div class="output-box" id="x-output-box">
             <h3 id="x-title">X Axis Output</h3>
             <div class="stacks-info" id="x-stacks">0 items (0 stacks + 0 remainder)</div>
@@ -323,6 +534,7 @@
         <div class="output-box" id="rings-output-box">
             <h3>Rings Binary Layout (8 bits, Right-to-Left)</h3>
             <div class="bit-container" id="rings-bits"></div>
+        </div>
         </div>
     </div>
 </div>
@@ -357,7 +569,21 @@ function updateSchematicDownload(version) {
 
 function handleVersionChange() {
     const version = document.getElementById('version').value;
-    
+
+    const isAosc6 = version === 'aosc6';
+    const setHidden = (id, hidden) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', hidden);
+    };
+    setHidden('legacy-coords', isAosc6);
+    setHidden('aosc6-coords', !isAosc6);
+    setHidden('payload-group', !isAosc6);
+    setHidden('payload-size-group', !isAosc6);
+    setHidden('aosc6-attachments', !isAosc6);
+    setHidden('aosc6-output', !isAosc6);
+    setHidden('legacy-output', isAosc6);
+    setHidden('attachment-box', isAosc6 || !CANNON_SCHEMATICS[version]);
+
     const zOriginGroup = document.getElementById('z-origin-group');
     const zTargetGroup = document.getElementById('z-target-group');
     const ringsGroup = document.getElementById('rings-group');
@@ -479,6 +705,11 @@ function handleVersionChange() {
         rotationSelect.value = rotationSelect.querySelector('option[value="' + currentRot + '"]') ? currentRot : 'NONE';
     }
 
+    if (isAosc6) {
+        ringsGroup.classList.add('hidden');
+        rotationGroup.classList.add('hidden');
+    }
+
     updateSchematicDownload(version);
     calculate();
 }
@@ -529,8 +760,478 @@ function updateEstimatedLocation(estX, estZ, tx, tz, is2D = true, errorMsg = 'Ou
     }
 }
 
+/* ===== AOSC 6.0 accelerator solver ===== */
+const aosc6Compute = (function () {
+    const V = {
+        Xp:  [8.662346752531992, -0.41949313360450696, 0.08186719253859122],
+        Xm:  [-8.53258702841863, -1.9712445941983874, 0.08814604461615398],
+        Zp:  [0.0818672715175582, -0.4194931379205717, 8.662346763394455],
+        Zm:  [0.08814612778991372, -1.9712445729154888, -8.53258702042045],
+        XYp: [6.122029856457316, 5.483923707352224, 0.05781209259522853],
+        XYm: [-6.591334008734925, 5.284864832631367, 0.06809189518710368],
+        ZYp: [0.05781214812093265, 5.483923740362858, 6.122029838132251],
+        ZYm: [0.06809195968449075, 5.284864794706437, -6.591334026420616]
+    };
+    const FINAL = [0.9, 1.5, 0.9];
+    const MAX_MAIN = 8192;
+    const MAX_MAIN_TENTHS = 81920;
+    const MAX_Y = 1023;
+
+    const scale = v => [v[0] * FINAL[0], v[1] * FINAL[1], v[2] * FINAL[2]];
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+
+    function solveLinear(n, A, b) {
+        const M = [];
+        for (let i = 0; i < n; i++) M.push(A[i].slice(0, n).concat([b[i]]));
+        for (let c = 0; c < n; c++) {
+            let p = c;
+            for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+            if (p !== c) { const t = M[c]; M[c] = M[p]; M[p] = t; }
+            const pv = M[c][c];
+            if (!isFinite(pv) || Math.abs(pv) < 1e-300) return null;
+            for (let r = c + 1; r < n; r++) {
+                const f = M[r][c] / pv;
+                if (f === 0) continue;
+                for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k];
+            }
+        }
+        const x = new Array(n).fill(0);
+        for (let r = n - 1; r >= 0; r--) {
+            let s = M[r][n];
+            for (let k = r + 1; k < n; k++) s -= M[r][k] * x[k];
+            x[r] = s / M[r][r];
+        }
+        return x;
+    }
+
+    function solveSigns(sx, sz, origin, target) {
+        const cx  = scale(sx > 0 ? V.Xp : V.Xm);
+        const cz  = scale(sz > 0 ? V.Zp : V.Zm);
+        const cxy = scale(sx > 0 ? V.XYp : V.XYm);
+        const czy = scale(sz > 0 ? V.ZYp : V.ZYm);
+        const d = sub(target, origin);
+
+        const G = [], gEl = [];
+        const cols = [cx, cz, cxy, czy];
+        for (let a = 0; a < 4; a++) {
+            const row = [];
+            for (let b = 0; b < 4; b++) row.push(dot(cols[a], cols[b]));
+            G.push(row);
+            gEl.push(dot(cols[a], d));
+        }
+
+        let best = { err2: Infinity, kx: 0, kz: 0, i: 0, j: 0, lx: 0, ly: 0, lz: 0 };
+        let nBest = null;
+
+        function evaluate(kx, kz, i, j) {
+            const x = kx / 10, z = kz / 10;
+            const lx = origin[0] + x * cx[0] + z * cz[0] + i * cxy[0] + j * czy[0];
+            const ly = origin[1] + x * cx[1] + z * cz[1] + i * cxy[1] + j * czy[1];
+            const lz = origin[2] + x * cx[2] + z * cz[2] + i * cxy[2] + j * czy[2];
+            const dx = lx - target[0], dy = ly - target[1], dz = lz - target[2];
+            const e2 = dx * dx + dy * dy + dz * dz;
+            if (e2 < best.err2 - 1e-18) {
+                best = { err2: e2, kx, kz, i, j, lx, ly, lz };
+                return true;
+            }
+            return false;
+        }
+
+        function solve2DBox(d2) {
+            const a = dot(cx, cx), b = dot(cx, cz), c = dot(cz, cz);
+            const p = dot(cx, d2), q = dot(cz, d2);
+            const det = a * c - b * b;
+            let bx = 0, bz = 0, bv = Infinity;
+            const consider = (x, z) => {
+                if (!isFinite(x) || !isFinite(z)) return;
+                const X = Math.max(0, Math.min(MAX_MAIN, x));
+                const Z = Math.max(0, Math.min(MAX_MAIN, z));
+                const rx = cx[0] * X + cz[0] * Z - d2[0];
+                const ry = cx[1] * X + cz[1] * Z - d2[1];
+                const rz = cx[2] * X + cz[2] * Z - d2[2];
+                const val = rx * rx + ry * ry + rz * rz;
+                if (val < bv) { bv = val; bx = X; bz = Z; }
+            };
+            if (Math.abs(det) > 1e-12 * Math.abs(a * c)) {
+                consider((c * p - b * q) / det, (a * q - b * p) / det);
+            }
+            if (c > 0) {
+                consider(0, q / c);
+                consider(MAX_MAIN, (q - b * MAX_MAIN) / c);
+            }
+            if (a > 0) {
+                consider(p / a, 0);
+                consider((p - b * MAX_MAIN) / a, MAX_MAIN);
+            }
+            consider(0, 0); consider(MAX_MAIN, 0); consider(0, MAX_MAIN); consider(MAX_MAIN, MAX_MAIN);
+            return [bx, bz];
+        }
+
+        function tryAround(xf, zf, i, j) {
+            const kx0 = Math.round(xf * 10);
+            const kz0 = Math.round(zf * 10);
+            for (let dx = -1; dx <= 1; dx++) {
+                const kx = Math.max(0, Math.min(MAX_MAIN_TENTHS, kx0 + dx));
+                for (let dz = -1; dz <= 1; dz++) {
+                    const kz = Math.max(0, Math.min(MAX_MAIN_TENTHS, kz0 + dz));
+                    evaluate(kx, kz, i, j);
+                }
+            }
+        }
+
+        function solveAtIJ(i, j) {
+            const d2 = [
+                d[0] - i * cxy[0] - j * czy[0],
+                d[1] - i * cxy[1] - j * czy[1],
+                d[2] - i * cxy[2] - j * czy[2]
+            ];
+            const sol = solve2DBox(d2);
+            tryAround(sol[0], sol[1], i, j);
+        }
+
+        const Geps = G.map((row, r) => row.map((v, c) => v + (r === c ? 1e-9 : 0)));
+        const vstar = solveLinear(4, Geps, gEl);
+
+        for (let i = 0; i <= MAX_Y; i += 64)
+            for (let j = 0; j <= MAX_Y; j += 64) solveAtIJ(i, j);
+        solveAtIJ(0, MAX_Y); solveAtIJ(MAX_Y, 0); solveAtIJ(MAX_Y, MAX_Y);
+
+        if (vstar && vstar.every(isFinite)) {
+            nBest = null;
+            for (let fix = 0; fix < 4; fix++) {
+                const others = [0, 1, 2, 3].filter(k => k !== fix);
+                const A3 = others.map(r => others.map(c => G[r][c]));
+                const b3 = others.map(r => -G[r][fix]);
+                const s = solveLinear(3, A3, b3);
+                if (!s) continue;
+                const n = [0, 0, 0, 0];
+                n[fix] = 1;
+                others.forEach((k, idx) => { n[k] = s[idx]; });
+                const nn = Math.hypot(n[0], n[1], n[2], n[3]);
+                if (isFinite(nn) && nn > 1e-12 && (!nBest || nn > nBest.nn)) nBest = { n, nn };
+            }
+
+            if (nBest) {
+                const n = nBest.n;
+                let walk = 2;
+                if (Math.abs(n[3]) > Math.abs(n[2])) walk = 3;
+                const other = walk === 2 ? 3 : 2;
+                const nw = n[walk];
+                if (Math.abs(nw) > 1e-12) {
+                    for (let w = 0; w <= MAX_Y; w++) {
+                        const t = (w - vstar[walk]) / nw;
+                        const oLine = vstar[other] + t * n[other];
+                        for (let dj = -1; dj <= 1; dj++) {
+                            const o = Math.max(0, Math.min(MAX_Y, Math.round(oLine) + dj));
+                            const i = walk === 2 ? w : o;
+                            const j = walk === 2 ? o : w;
+                            solveAtIJ(i, j);
+                        }
+                    }
+                }
+
+                const kx0 = Math.max(0, Math.min(MAX_MAIN_TENTHS, Math.round(vstar[0] * 10)));
+                const kz0 = Math.max(0, Math.min(MAX_MAIN_TENTHS, Math.round(vstar[1] * 10)));
+                const i0 = Math.max(0, Math.min(MAX_Y, Math.round(vstar[2])));
+                const j0 = Math.max(0, Math.min(MAX_Y, Math.round(vstar[3])));
+                for (let dx = -2; dx <= 2; dx++)
+                    for (let dz = -2; dz <= 2; dz++)
+                        for (let di = -2; di <= 2; di++)
+                            for (let dj = -2; dj <= 2; dj++)
+                                evaluate(
+                                    Math.max(0, Math.min(MAX_MAIN_TENTHS, kx0 + dx)),
+                                    Math.max(0, Math.min(MAX_MAIN_TENTHS, kz0 + dz)),
+                                    Math.max(0, Math.min(MAX_Y, i0 + di)),
+                                    Math.max(0, Math.min(MAX_Y, j0 + dj))
+                                );
+            }
+        }
+
+        if (best.err2 < Infinity) {
+            let kx = best.kx, kz = best.kz, i = best.i, j = best.j;
+            let moved = true, guard = 0;
+            while (moved && guard++ < 80) {
+                moved = false;
+                const coords = [
+                    [0, [-3, -2, -1, 1, 2, 3]],
+                    [1, [-3, -2, -1, 1, 2, 3]],
+                    [2, [-2, -1, 1, 2]],
+                    [3, [-2, -1, 1, 2]]
+                ];
+                for (const [which, deltas] of coords) {
+                    const cur = which === 0 ? kx : which === 1 ? kz : which === 2 ? i : j;
+                    const lim = which <= 1 ? MAX_MAIN_TENTHS : MAX_Y;
+                    for (const dd of deltas) {
+                        const cand = Math.max(0, Math.min(lim, cur + dd));
+                        if (cand === cur) continue;
+                        const nkx = which === 0 ? cand : kx;
+                        const nkz = which === 1 ? cand : kz;
+                        const ni = which === 2 ? cand : i;
+                        const nj = which === 3 ? cand : j;
+                        const x = nkx / 10, z2 = nkz / 10;
+                        const lx = origin[0] + x * cx[0] + z2 * cz[0] + ni * cxy[0] + nj * czy[0];
+                        const ly = origin[1] + x * cx[1] + z2 * cz[1] + ni * cxy[1] + nj * czy[1];
+                        const lz = origin[2] + x * cx[2] + z2 * cz[2] + ni * cxy[2] + nj * czy[2];
+                        const ex = lx - target[0], ey = ly - target[1], ez = lz - target[2];
+                        const e2 = ex * ex + ey * ey + ez * ez;
+                        if (e2 < best.err2 - 1e-18) {
+                            best = { err2: e2, kx: nkx, kz: nkz, i: ni, j: nj, lx, ly, lz };
+                            kx = nkx; kz = nkz; i = ni; j = nj;
+                            moved = true;
+                        }
+                    }
+                }
+            }
+        }
+
+        let reachableFlag = true;
+        if (vstar && vstar.every(isFinite) && nBest) {
+            const n = nBest.n;
+            const ub = [MAX_MAIN, MAX_MAIN, MAX_Y, MAX_Y];
+            let lo = -Infinity, hi = Infinity, ok = true;
+            for (let k = 0; k < 4; k++) {
+                if (Math.abs(n[k]) < 1e-12) {
+                    if (vstar[k] < -1e-9 || vstar[k] > ub[k] + 1e-9) { ok = false; break; }
+                } else {
+                    const t1 = (0 - vstar[k]) / n[k];
+                    const t2 = (ub[k] - vstar[k]) / n[k];
+                    lo = Math.max(lo, Math.min(t1, t2));
+                    hi = Math.min(hi, Math.max(t1, t2));
+                }
+            }
+            reachableFlag = ok && (lo <= hi + 1e-9);
+        }
+
+        best.reachable = reachableFlag;
+        best.err = Math.sqrt(best.err2);
+        best.landing = [best.lx, best.ly, best.lz];
+        return best;
+    }
+
+    function decompose(kTenths) {
+        const m = Math.min(8191, Math.floor(kTenths / 10));
+        const fracTenths = kTenths - m * 10;
+        return { m, fracTenths, frac: fracTenths / 10, trim: 12 - fracTenths };
+    }
+
+    function compute(origin, target) {
+        let best = null;
+        let anyReachable = false;
+        for (const sx of [1, -1]) {
+            for (const sz of [1, -1]) {
+                const r = solveSigns(sx, sz, origin, target);
+                if (r.reachable) anyReachable = true;
+                if (r.err < Infinity && (!best || r.err < best.err)) {
+                    best = { err: r.err, kx: r.kx, kz: r.kz, i: r.i, j: r.j, sx, sz };
+                }
+            }
+        }
+        if (!best) return null;
+
+        const dx = decompose(best.kx);
+        const dz = decompose(best.kz);
+
+        const Xv  = best.sx > 0 ? V.Xp : V.Xm;
+        const Zv  = best.sz > 0 ? V.Zp : V.Zm;
+        const XYv = best.sx > 0 ? V.XYp : V.XYm;
+        const ZYv = best.sz > 0 ? V.ZYp : V.ZYm;
+
+        const ax = dx.m + dx.frac;
+        const az = dz.m + dz.frac;
+        const sum = [
+            ax * Xv[0] + az * Zv[0] + best.i * XYv[0] + best.j * ZYv[0],
+            ax * Xv[1] + az * Zv[1] + best.i * XYv[1] + best.j * ZYv[1],
+            ax * Xv[2] + az * Zv[2] + best.i * XYv[2] + best.j * ZYv[2]
+        ];
+        const landing = [
+            origin[0] + FINAL[0] * sum[0],
+            origin[1] + FINAL[1] * sum[1],
+            origin[2] + FINAL[2] * sum[2]
+        ];
+        const error = Math.hypot(landing[0] - target[0], landing[1] - target[1], landing[2] - target[2]);
+
+        const outOfRange = !anyReachable && error > 1e-6;
+
+        return {
+            sx: best.sx, sz: best.sz,
+            mx: dx.m, mz: dz.m,
+            xtrim: dx.trim, ztrim: dz.trim,
+            i: best.i, j: best.j,
+            landing, error, outOfRange
+        };
+    }
+
+    return compute;
+})();
+
+let currentPayload = 'nuke';
+
+const AOSC6_ROWS = [
+    { key: 'mx',    label: 'main x',     bits: 13, msbRight: true  },
+    { key: 'mz',    label: 'main z',     bits: 13, msbRight: false },
+    { key: 'xtrim', label: 'x trim',     bits: 4,  msbRight: true  },
+    { key: 'ztrim', label: 'z trim',     bits: 4,  msbRight: false },
+    { key: 'xy',    label: 'xy',         bits: 10, msbRight: false },
+    { key: 'zy',    label: 'zy',         bits: 10, msbRight: true  },
+    { key: 'stab',  label: 'stab depth', bits: 7,  msbRight: true  },
+    { key: 'nuke',  label: 'nuke size',  bits: 6,  msbRight: true  }
+];
+
+function setPayload(payload) {
+    currentPayload = payload;
+    const nukeBtn = document.getElementById('payload-nuke');
+    const stabBtn = document.getElementById('payload-stab');
+    if (nukeBtn) nukeBtn.classList.toggle('active', payload === 'nuke');
+    if (stabBtn) stabBtn.classList.toggle('active', payload === 'stab');
+    if (document.getElementById('version').value === 'aosc6') calculate();
+}
+
+function renderAosc6BitRows(values, payload) {
+    const wrap = document.getElementById('aosc6-bit-rows');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    AOSC6_ROWS.forEach(row => {
+        const val = values[row.key];
+        const rowEl = document.createElement('div');
+        rowEl.className = 'bit-row';
+        if (row.key === 'nuke' || row.key === 'stab') {
+            rowEl.classList.add(row.key === payload ? 'active' : 'inactive');
+        }
+
+        const head = document.createElement('div');
+        head.className = 'bit-row-head';
+
+        const label = document.createElement('span');
+        label.className = 'bit-row-label';
+        label.innerText = row.label;
+
+        const valueEl = document.createElement('span');
+        valueEl.className = 'bit-row-val';
+        valueEl.innerText = val;
+
+        const meta = document.createElement('span');
+        meta.className = 'bit-row-meta';
+        meta.innerText = 'MSB ' + (row.msbRight ? 'right' : 'left');
+
+        head.appendChild(label);
+        head.appendChild(valueEl);
+        head.appendChild(meta);
+
+        const bitsEl = document.createElement('div');
+        bitsEl.className = 'bit-container';
+        for (let k = 0; k < row.bits; k++) {
+            const i = row.msbRight ? k : row.bits - 1 - k;
+            const bit = (val >> i) & 1;
+            const d = document.createElement('div');
+            d.className = 'bit bit-' + bit;
+            d.innerText = bit;
+            bitsEl.appendChild(d);
+        }
+
+        rowEl.appendChild(head);
+        rowEl.appendChild(bitsEl);
+        wrap.appendChild(rowEl);
+    });
+}
+
+function calculateAosc6() {
+    const ox = parseFloat(document.getElementById('ox6').value);
+    const oy = parseFloat(document.getElementById('oy6').value);
+    const oz = parseFloat(document.getElementById('oz6').value);
+    const tx = parseFloat(document.getElementById('tx6').value);
+    const ty = parseFloat(document.getElementById('ty6').value);
+    const tz = parseFloat(document.getElementById('tz6').value);
+    const rawNuke = parseInt(document.getElementById('nuke-size').value, 10);
+    const rawStab = parseInt(document.getElementById('stab-depth').value, 10);
+    let nukeSize = isFinite(rawNuke) ? rawNuke : 0;
+    let stabDepth = isFinite(rawStab) ? rawStab : 0;
+    const payloadOverflow = [];
+    if (isFinite(rawNuke) && (rawNuke < 0 || rawNuke > 63)) {
+        payloadOverflow.push('nuke size ' + rawNuke + ' does not fit 6 bits (0-63)');
+    }
+    if (isFinite(rawStab) && (rawStab < 0 || rawStab > 127)) {
+        payloadOverflow.push('stab depth ' + rawStab + ' does not fit 7 bits (0-127)');
+    }
+    nukeSize = Math.max(0, Math.min(63, nukeSize));
+    stabDepth = Math.max(0, Math.min(127, stabDepth));
+    const overflowEl = document.getElementById('payload-overflow');
+    if (overflowEl) {
+        overflowEl.innerText = payloadOverflow.length
+            ? 'Overflow: ' + payloadOverflow.join('; ') + '; clamped.'
+            : '';
+    }
+
+    const signX = document.getElementById('aosc6-sign-x');
+    const signZ = document.getElementById('aosc6-sign-z');
+    const signXWord = document.getElementById('aosc6-sign-x-word');
+    const signZWord = document.getElementById('aosc6-sign-z-word');
+    const landingEl = document.getElementById('aosc6-landing');
+    const errorEl = document.getElementById('aosc6-error');
+    const rangeEl = document.getElementById('aosc6-range');
+
+    if ([ox, oy, oz, tx, ty, tz].some(v => !isFinite(v))) {
+        signX.className = 'sign-badge plus';
+        signZ.className = 'sign-badge plus';
+        signX.innerText = '?';
+        signZ.innerText = '?';
+        signXWord.innerText = '';
+        signZWord.innerText = '';
+        landingEl.innerText = 'Enter all six coordinates';
+        errorEl.innerText = '';
+        rangeEl.innerText = '';
+        renderAosc6BitRows({ mx: 0, mz: 0, xtrim: 12, ztrim: 12, xy: 0, zy: 0, stab: stabDepth, nuke: nukeSize }, currentPayload);
+        return;
+    }
+
+    const result = aosc6Compute([ox, oy, oz], [tx, ty, tz]);
+    if (!result) {
+        landingEl.innerText = 'No feasible solution found';
+        errorEl.innerText = '';
+        rangeEl.innerText = '';
+        return;
+    }
+
+    const xPlus = result.sx > 0;
+    const zPlus = result.sz > 0;
+    signX.className = 'sign-badge ' + (xPlus ? 'plus' : 'minus');
+    signZ.className = 'sign-badge ' + (zPlus ? 'plus' : 'minus');
+    signX.innerText = xPlus ? '+' : '−';
+    signZ.innerText = zPlus ? '+' : '−';
+    signXWord.innerText = xPlus ? 'positive' : 'negative';
+    signZWord.innerText = zPlus ? 'positive' : 'negative';
+
+    landingEl.innerText = 'X: ' + result.landing[0] + ', Y: ' + result.landing[1] + ', Z: ' + result.landing[2];
+    errorEl.innerText = 'Distance from target: ' + result.error;
+    const limitHits = [];
+    if (result.mx === 8191 && result.xtrim === 2) limitHits.push('main x');
+    if (result.mz === 8191 && result.ztrim === 2) limitHits.push('main z');
+    if (result.i === 1023) limitHits.push('xy');
+    if (result.j === 1023) limitHits.push('zy');
+    rangeEl.innerText = result.outOfRange
+        ? (limitHits.length
+            ? 'Overflow: ' + limitHits.join(', ') + ' at the bit limit; showing the closest reachable landing.'
+            : 'Target is out of range; showing the closest reachable landing.')
+        : '';
+
+    renderAosc6BitRows({
+        mx: result.mx,
+        mz: result.mz,
+        xtrim: result.xtrim,
+        ztrim: result.ztrim,
+        xy: result.i,
+        zy: result.j,
+        stab: stabDepth,
+        nuke: nukeSize
+    }, currentPayload);
+}
+
 function calculate() {
     const version = document.getElementById('version').value;
+    if (version === 'aosc6') {
+        calculateAosc6();
+        return;
+    }
     const rawOx = document.getElementById('ox').value;
     const rawTx = document.getElementById('tx').value;
     const rawOz = document.getElementById('oz').value;
