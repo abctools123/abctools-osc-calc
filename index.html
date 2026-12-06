@@ -222,6 +222,13 @@
         .grid.grid-3 {
             grid-template-columns: 1fr 1fr 1fr;
         }
+        .paste-group {
+            grid-column: 1 / -1;
+        }
+        .paste-input {
+            font-family: monospace;
+            font-size: 0.82rem;
+        }
         .toggle-group {
             display: flex;
             gap: 8px;
@@ -455,6 +462,10 @@
             <label for="oz6">Origin Z</label>
             <input type="number" id="oz6" value="0" oninput="calculate()">
         </div>
+        <div class="form-group paste-group">
+            <label for="paste-origin">Paste F3+C (origin)</label>
+            <input type="text" id="paste-origin" class="paste-input" oninput="applyPastedCoords('origin')">
+        </div>
         <div class="form-group">
             <label for="tx6">Target X</label>
             <input type="number" id="tx6" value="0" oninput="calculate()">
@@ -466,6 +477,10 @@
         <div class="form-group">
             <label for="tz6">Target Z</label>
             <input type="number" id="tz6" value="0" oninput="calculate()">
+        </div>
+        <div class="form-group paste-group">
+            <label for="paste-target">Paste F3+C (target)</label>
+            <input type="text" id="paste-target" class="paste-input" oninput="applyPastedCoords('target')">
         </div>
     </div>
 
@@ -1135,6 +1150,20 @@ function renderAosc6BitRows(values, payload) {
     });
 }
 
+function applyPastedCoords(kind) {
+    const isOrigin = kind === 'origin';
+    const pasteEl = document.getElementById(isOrigin ? 'paste-origin' : 'paste-target');
+    if (!pasteEl) return;
+    const nums = (pasteEl.value.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+    if (nums.length < 3) return;
+    const ids = isOrigin ? ['ox6', 'oy6', 'oz6'] : ['tx6', 'ty6', 'tz6'];
+    document.getElementById(ids[0]).value = Math.round(nums[0]);
+    document.getElementById(ids[1]).value = Math.round(nums[1]);
+    document.getElementById(ids[2]).value = Math.round(nums[2]);
+    pasteEl.value = '';
+    calculate();
+}
+
 function calculateAosc6() {
     const ox = parseFloat(document.getElementById('ox6').value);
     const oy = parseFloat(document.getElementById('oy6').value);
@@ -1184,7 +1213,8 @@ function calculateAosc6() {
         return;
     }
 
-    const result = aosc6Compute([ox, oy, oz], [tx, ty, tz]);
+    const verticalOffset = currentPayload === 'nuke' ? 80 : 40;
+    const result = aosc6Compute([ox, oy, oz], [tx, ty + verticalOffset, tz]);
     if (!result) {
         landingEl.innerText = 'No feasible solution found';
         errorEl.innerText = '';
